@@ -5,6 +5,7 @@
 ### Added
 
 - Repository scaffold.
+- Add the example and payment templates, rendering functions and the payment sync tool.
 
 ### Migration notes
 
