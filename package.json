@@ -28,7 +28,9 @@
     "typecheck": "tsc -p tsconfig.json",
     "brand:check": "node ../contracts/tools/brand-check.mjs --root .",
     "plan-ids:check": "node ../contracts/tools/no-plan-ids.mjs --root .",
-    "prepare": "husky"
+    "prepare": "husky",
+    "templates:check": "node tools/sync-payment.mjs --check",
+    "templates:write": "node tools/sync-payment.mjs --write"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
