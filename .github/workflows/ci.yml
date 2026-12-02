@@ -34,10 +34,14 @@ jobs:
           export GIT_CONFIG_COUNT=1
           export GIT_CONFIG_KEY_0="http.https://github.com/.extraheader"
           export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth"
-          git clone --quiet --depth 1 --branch active-dev "https://github.com/$OWNER/contracts.git" "../contracts"
+          for name in contracts plugin-sdk; do
+            git clone --quiet --depth 1 --branch active-dev "https://github.com/$OWNER/$name.git" "../$name"
+          done
       - run: npm ci --ignore-scripts
       - run: npm run lint
+      - run: npx biome check --formatter-enabled=true --linter-enabled=false --assist-enabled=false .
       - run: npm run typecheck
       - run: npm run brand:check
       - run: npm run plan-ids:check
+      - run: npm run templates:check
       - run: npm test
