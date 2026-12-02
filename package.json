@@ -1,0 +1,41 @@
+{
+  "name": "@stallforge/plugin-template",
+  "version": "0.1.0",
+  "description": "Template files for new plugins.",
+  "license": "MIT-0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.mjs"
+    },
+    "./templates/*": "./templates/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "types",
+    "templates"
+  ],
+  "scripts": {
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "tsc -p tsconfig.json",
+    "brand:check": "node ../contracts/tools/brand-check.mjs --root .",
+    "plan-ids:check": "node ../contracts/tools/no-plan-ids.mjs --root .",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@types/node": "26.6.11",
+    "husky": "9.1.7",
+    "typescript": "7.0.2"
+  }
+}
