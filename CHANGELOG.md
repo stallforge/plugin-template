@@ -14,3 +14,13 @@
 ### Deprecated
 
 - Nothing.
+
+## 0.1.0
+
+### Added
+
+- Example and payment templates with rendering helpers.
+
+### Migration notes
+
+- First release; nothing to migrate.
