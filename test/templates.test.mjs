@@ -14,8 +14,8 @@ import {
 
 const VALUES = Object.fromEntries(PLACEHOLDERS.map((key) => [key, `value-${key.toLowerCase()}`]));
 
-test('the shared folder exists (payment folder arrives with the payment template)', () => {
-  assert.deepEqual(listTemplates(), ['example']);
+test('the template folders are listed and the shared folder is not', () => {
+  assert.deepEqual(listTemplates(), ['example', 'payment']);
   assert.ok(fs.statSync(path.join(TEMPLATES_ROOT, COMMON)).isDirectory());
 });
 
