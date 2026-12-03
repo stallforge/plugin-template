@@ -29,7 +29,8 @@
     "plan-ids:check": "node ../contracts/tools/no-plan-ids.mjs --root .",
     "prepare": "husky",
     "templates:check": "node tools/sync-payment.mjs --check",
-    "templates:write": "node tools/sync-payment.mjs --write"
+    "templates:write": "node tools/sync-payment.mjs --write",
+    "cleanup:test": "node tools/cleanup-test.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
